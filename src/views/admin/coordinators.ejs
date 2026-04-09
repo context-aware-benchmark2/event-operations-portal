@@ -1,0 +1,50 @@
+<%- include("../partials/header", { pageTitle, user }) %>
+<section class="page-head row-between">
+  <div>
+    <h1>Coordinator Access</h1>
+    <p class="muted">Manage coordinator accounts and reset workflows.</p>
+  </div>
+  <a class="btn" href="/admin/coordinators/new">Create Coordinator</a>
+</section>
+
+<% if (message) { %>
+  <div class="alert"><%= message %></div>
+<% } %>
+
+<section class="card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Active</th>
+        <th>Region</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% coordinators.forEach((coordinator) => { %>
+        <tr>
+          <td><%= coordinator.fullName %></td>
+          <td><%= coordinator.email %></td>
+          <td><%= coordinator.role %></td>
+          <td><%= coordinator.active ? "Yes" : "No" %></td>
+          <td><%= coordinator.region %></td>
+          <td class="actions wide">
+            <form method="post" action="/admin/coordinators/<%= coordinator.id %>/issue-reset">
+              <button type="submit" class="btn subtle">Issue Reset Token</button>
+            </form>
+            <form method="post" action="/admin/coordinators/<%= coordinator.id %>/complete-reset" class="inline-form">
+              <input type="text" name="resetToken" placeholder="resetToken" required />
+              <input type="text" name="newPassword" placeholder="new password" required />
+              <button type="submit" class="btn subtle">Complete Reset</button>
+            </form>
+            <a href="/admin/coordinators/<%= coordinator.id %>/access-package">Review Access Package</a>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+<%- include("../partials/footer") %>

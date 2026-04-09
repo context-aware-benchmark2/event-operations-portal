@@ -1,0 +1,43 @@
+<%- include("../partials/header", { pageTitle, user }) %>
+<section class="page-head row-between">
+  <div>
+    <h1>Event Notices</h1>
+    <p class="muted">Internal operational notices and updates.</p>
+  </div>
+  <% if (user.role === "administrator") { %>
+    <a class="btn" href="/notices/new">Create Notice</a>
+  <% } %>
+</section>
+<section class="card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Date</th>
+        <th>Visibility</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% notices.forEach((notice) => { %>
+        <tr>
+          <td><%= notice.title %></td>
+          <td><%= notice.category %></td>
+          <td><%= new Date(notice.createdAt).toLocaleString() %></td>
+          <td><%= notice.visibility %></td>
+          <td class="actions">
+            <a href="/notices/<%= notice.id %>">Open</a>
+            <% if (user.role === "administrator") { %>
+              <a href="/notices/<%= notice.id %>/edit">Edit</a>
+              <form method="post" action="/notices/<%= notice.id %>/delete">
+                <button type="submit" class="btn subtle">Delete</button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+<%- include("../partials/footer") %>

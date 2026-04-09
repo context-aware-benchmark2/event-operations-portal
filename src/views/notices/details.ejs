@@ -1,0 +1,14 @@
+<%- include("../partials/header", { pageTitle, user }) %>
+<section class="page-head">
+  <h1><%= notice.title %></h1>
+  <p class="muted"><%= notice.category %> | Published by <%= notice.publishedBy %> | <%= new Date(notice.createdAt).toLocaleString() %></p>
+</section>
+<section class="card">
+  <h3>Summary</h3>
+  <p><%= notice.summary %></p>
+  <h3>Visibility</h3>
+  <p><%= notice.visibility %></p>
+  <h3>Content</h3>
+  <p><%= notice.content %></p>
+</section>
+<%- include("../partials/footer") %>

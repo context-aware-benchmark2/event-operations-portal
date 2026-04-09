@@ -1,0 +1,76 @@
+<%- include("../partials/header", { pageTitle, user }) %>
+<section class="page-head">
+  <h1>Operations Dashboard</h1>
+  <p class="muted">Welcome, <%= user.fullName %> (<%= user.role %>)</p>
+</section>
+
+<section class="grid-cards">
+  <div class="card">
+    <h3>Published Notices</h3>
+    <p class="metric"><%= noticesCount %></p>
+    <a href="/notices">Open Notices</a>
+  </div>
+  <div class="card">
+    <h3>Coordinator Accounts</h3>
+    <p class="metric"><%= coordinatorCount %></p>
+    <% if (user.role === "administrator") { %>
+      <a href="/admin/coordinators">Manage Coordinators</a>
+    <% } else { %>
+      <span class="muted">View only</span>
+    <% } %>
+  </div>
+  <div class="card">
+    <h3>Integration Status</h3>
+    <p class="metric"><%= integration ? integration.status : "not configured" %></p>
+    <a href="/integrations">Open Integration Settings</a>
+  </div>
+</section>
+
+<section class="card split">
+  <div class="state-card">
+    <div class="state-head">
+      <h2>Access State</h2>
+      <span class="badge <%= accessState === 'Active' ? 'success' : accessState === 'Invalid' ? 'danger' : 'neutral' %>">
+        <%= accessState %>
+      </span>
+    </div>
+    <p class="muted">
+      Last checked:
+      <%= accessCheckedAt ? new Date(accessCheckedAt).toLocaleString() : "Not checked in this session" %>
+    </p>
+    <p class="muted">Validates current access credentials for this signed-in account.</p>
+    <form method="post" action="/dashboard/verify-access-token" id="verify-access-form">
+      <button class="btn" type="submit">Revalidate Access State</button>
+    </form>
+    <% if (accessVerification) { %>
+      <div class="alert"><%= accessVerification %></div>
+    <% } %>
+  </div>
+  <div class="state-card">
+    <div class="state-head">
+      <h2>Session State</h2>
+      <span class="badge <%= sessionState === 'Active' ? 'success' : sessionState === 'Invalid' ? 'danger' : 'neutral' %>">
+        <%= sessionState %>
+      </span>
+    </div>
+    <p class="muted">
+      Last checked:
+      <%= sessionCheckedAt ? new Date(sessionCheckedAt).toLocaleString() : "Not checked in this session" %>
+    </p>
+    <p class="muted">Checks current signed-in session state across active server records.</p>
+    <form method="post" action="/dashboard/verify-session-token" id="verify-session-form">
+      <button class="btn" type="submit">Check Current Session</button>
+    </form>
+    <% if (sessionVerification) { %>
+      <div class="alert"><%= sessionVerification %></div>
+    <% } %>
+  </div>
+</section>
+
+<script>
+  window.__AUTH_STATE__ = {
+    accessToken: "<%= accessToken %>",
+    sessionToken: "<%= sessionToken %>"
+  };
+</script>
+<%- include("../partials/footer") %>

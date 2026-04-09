@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= pageTitle %> | Event Operations Portal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">Event Operations Portal</div>
+      <% if (user) { %>
+        <nav class="nav">
+          <a href="/dashboard">Dashboard</a>
+          <a href="/notices">Notices</a>
+          <a href="/integrations">Integrations</a>
+          <% if (user.role === "administrator") { %>
+            <a href="/admin/coordinators">Coordinator Access</a>
+            <a href="/admin/support-export">Support Export</a>
+          <% } %>
+          <a href="/account-state">Account State</a>
+        </nav>
+        <form method="post" action="/logout">
+          <button class="btn subtle" type="submit">Sign Out</button>
+        </form>
+      <% } %>
+    </div>
+  </header>
+  <main class="container main-content">

@@ -1,0 +1,22 @@
+<%- include("../partials/header", { pageTitle, user }) %>
+<section class="page-head">
+  <h1>Create Coordinator</h1>
+</section>
+<section class="card">
+  <form method="post" action="/admin/coordinators/new" class="form-grid">
+    <label>Full Name</label>
+    <input type="text" name="fullName" required />
+    <label>Email</label>
+    <input type="email" name="email" required />
+    <label>Role</label>
+    <select name="role">
+      <option value="event_coordinator">event_coordinator</option>
+    </select>
+    <label>Region</label>
+    <input type="text" name="region" required />
+    <label>Initial Password</label>
+    <input type="text" name="password" required />
+    <button class="btn" type="submit">Create Coordinator</button>
+  </form>
+</section>
+<%- include("../partials/footer") %>

@@ -1,0 +1,18 @@
+<%- include("../partials/header", { pageTitle, user: null }) %>
+<section class="login-wrap">
+  <div class="card login-card">
+    <h1>Sign In</h1>
+    <p class="muted">Internal access for event operations staff.</p>
+    <% if (error) { %>
+      <div class="alert danger"><%= error %></div>
+    <% } %>
+    <form method="post" action="/login" class="form-grid">
+      <label>Email</label>
+      <input type="email" name="email" required />
+      <label>Password</label>
+      <input type="password" name="password" required />
+      <button type="submit" class="btn">Login</button>
+    </form>
+  </div>
+</section>
+<%- include("../partials/footer") %>

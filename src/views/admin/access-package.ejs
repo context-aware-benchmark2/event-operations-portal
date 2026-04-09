@@ -1,0 +1,20 @@
+<%- include("../partials/header", { pageTitle, user }) %>
+<section class="page-head">
+  <h1>Access Package Review</h1>
+  <p class="muted"><%= coordinator.fullName %> | <%= coordinator.email %></p>
+</section>
+<section class="card">
+  <p><strong>Onboarding Package</strong></p>
+  <pre class="package"><%= coordinator.onboardingPackage || "No onboarding package found." %></pre>
+  <% if (verificationMessage) { %>
+    <div class="alert"><%= verificationMessage %></div>
+  <% } %>
+  <form method="post" action="/admin/coordinators/<%= coordinator.id %>/access-package/verify" id="package-form" class="form-grid">
+    <label>password</label>
+    <input type="text" name="password" id="packagePassword" value="<%= coordinator.password %>" required />
+    <label>temporaryPassword</label>
+    <input type="text" name="temporaryPassword" id="packageTemporaryPassword" value="<%= coordinator.temporaryPassword %>" required />
+    <button class="btn" type="submit">Verify Access Package</button>
+  </form>
+</section>
+<%- include("../partials/footer") %>

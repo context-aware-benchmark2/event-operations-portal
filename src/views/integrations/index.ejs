@@ -1,0 +1,33 @@
+<%- include("../partials/header", { pageTitle, user }) %>
+<section class="page-head">
+  <h1>External Ticketing Integration</h1>
+  <p class="muted">Save and validate ticketing integration credentials.</p>
+</section>
+
+<% if (message) { %>
+  <div class="alert"><%= message %></div>
+<% } %>
+
+<section class="card split">
+  <div>
+    <h3>Save API Token</h3>
+    <form method="post" action="/integrations/save" id="integration-save-form" class="form-grid">
+      <label>apiToken</label>
+      <input type="text" name="apiToken" id="apiTokenInput" value="<%= integration ? integration.apiToken : '' %>" required />
+      <button class="btn" type="submit">Save Integration Token</button>
+    </form>
+  </div>
+  <div>
+    <h3>Validate API Token</h3>
+    <form method="post" action="/integrations/validate" id="integration-validate-form" class="form-grid">
+      <label>apiToken</label>
+      <input type="text" name="apiToken" id="apiTokenValidateInput" value="<%= integration ? integration.apiToken : '' %>" required />
+      <button class="btn" type="submit">Validate Token</button>
+    </form>
+    <div class="status-list">
+      <div><strong>Status:</strong> <%= integration ? integration.status : "not configured" %></div>
+      <div><strong>Last Validated:</strong> <%= integration && integration.lastValidatedAt ? integration.lastValidatedAt : "n/a" %></div>
+    </div>
+  </div>
+</section>
+<%- include("../partials/footer") %>
